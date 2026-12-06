@@ -1,0 +1,5 @@
+---
+layout: null
+permalink: /privacy/policy.md.txt
+---
+{% include_relative index.md %}
