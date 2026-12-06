@@ -80,7 +80,8 @@ def mark_long_holidays(days: list[dict]) -> None:
 
 def main() -> None:
     path = sys.argv[1]
-    key = os.environ["KASI_API_KEY"]
+    # Encoding 키(%2B 같은 글자 포함)를 넣어도 되게 한 번 풀어 둔다. urlencode가 다시 인코딩한다.
+    key = urllib.parse.unquote(os.environ["KASI_API_KEY"].strip())
     try:
         with open(path, encoding="utf-8") as f:
             old = json.load(f)
