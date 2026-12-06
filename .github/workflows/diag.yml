@@ -1,0 +1,8 @@
+name: 진단 (임시)
+on: workflow_dispatch
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 키 없이 호출 (IP 차단 여부)
+        run: curl -s -m 20 -w "\nHTTP %{http_code}\n" "https://apis.data.go.kr/B090041/openapi/service/SpcdeInfoService/getRestDeInfo?solYear=2026&_type=json" | head -c 500

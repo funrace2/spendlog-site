@@ -12,6 +12,7 @@ import datetime as dt
 import json
 import os
 import sys
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -36,8 +37,15 @@ def short_name(name: str) -> str:
 def fetch_year(key: str, year: int) -> list[dict] | None:
     query = urllib.parse.urlencode(
         {"serviceKey": key, "solYear": year, "numOfRows": 100, "_type": "json"})
-    with urllib.request.urlopen(f"{API}?{query}", timeout=30) as res:
-        raw = res.read().decode("utf-8")
+    try:
+        with urllib.request.urlopen(f"{API}?{query}", timeout=30) as res:
+            raw = res.read().decode("utf-8")
+    except urllib.error.HTTPError as e:
+        print(f"{year}: HTTP {e.code} → 건너뜀: {e.read().decode('utf-8', 'replace')[:300]}", file=sys.stderr)
+        return None
+    except (urllib.error.URLError, TimeoutError) as e:
+        print(f"{year}: 연결 실패 {e} → 건너뜀", file=sys.stderr)
+        return None
     try:
         body = json.loads(raw)["response"]
     except (json.JSONDecodeError, KeyError):
@@ -80,13 +88,17 @@ def main() -> None:
         old = {"years": {}}
 
     years = dict(old.get("years", {}))
+    fetched = 0
     this_year = dt.datetime.now(KST).year
     start = int(os.environ.get("FROM_YEAR") or this_year - 1)
     for year in range(min(start, this_year - 1), this_year + 2):
         got = fetch_year(key, year)
         if got:
             years[str(year)] = got
+            fetched += 1
             print(f"{year}: 공휴일 {len(got)}일")
+    if fetched == 0:
+        sys.exit("한 해도 받지 못함 (키·접근 제한 확인 필요)")
 
     now = dt.datetime.now(KST).replace(microsecond=0)
     checked = old.get("checkedAt")
