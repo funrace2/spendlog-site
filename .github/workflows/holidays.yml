@@ -4,6 +4,10 @@ on:
   schedule:
     - cron: "0 18 * * *"   # 매일 한국 시각 새벽 3시
   workflow_dispatch:        # Actions 탭에서 바로 실행
+    inputs:
+      from_year:
+        description: "이 해부터 다시 받기 (비우면 작년·올해·내년)"
+        required: false
 
 permissions:
   contents: write
@@ -16,6 +20,7 @@ jobs:
       - name: 특일 정보 받기
         env:
           KASI_API_KEY: ${{ secrets.KASI_API_KEY }}
+          FROM_YEAR: ${{ inputs.from_year }}
         run: python3 scripts/fetch_holidays.py data/holidays.json
       - name: 바뀌었으면 커밋
         run: |

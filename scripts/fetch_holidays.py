@@ -1,6 +1,7 @@
 """한국천문연구원 특일 정보 API에서 공휴일을 받아 data/holidays.json을 만든다.
 
-- 작년·올해·내년을 받는다. 받아오지 못한 해(아직 발표 전, 오류)는 이전 파일 내용을 그대로 둔다.
+- 작년·올해·내년을 받는다 (FROM_YEAR를 주면 그해부터). 받아오지 못한 해(아직 발표 전, 오류)는
+  이전 파일 내용을 그대로 둔다.
 - 이름은 앱 달력 표기에 맞춘다 (1월1일 → 신정, 기독탄신일 → 성탄절, 설날·추석 앞뒤 → 연휴).
 - 내용이 그대로여도 7일마다 checkedAt을 갱신한다. 공개 저장소는 60일 동안 변경이 없으면
   예약 작업이 꺼지기 때문이다.
@@ -80,7 +81,8 @@ def main() -> None:
 
     years = dict(old.get("years", {}))
     this_year = dt.datetime.now(KST).year
-    for year in (this_year - 1, this_year, this_year + 1):
+    start = int(os.environ.get("FROM_YEAR") or this_year - 1)
+    for year in range(min(start, this_year - 1), this_year + 2):
         got = fetch_year(key, year)
         if got:
             years[str(year)] = got
