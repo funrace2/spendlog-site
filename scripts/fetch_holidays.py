@@ -113,6 +113,7 @@ def main() -> None:
         "checkedAt": now.isoformat(),
         "years": dict(sorted(years.items())),
     }
+    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=1)
         f.write("\n")
