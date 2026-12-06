@@ -2,7 +2,7 @@
 
 SpendLog를 쓰다가 궁금한 점이나 문제가 있으면 아래 메일로 알려 주세요. 보통 며칠 안에 답장드립니다.
 
-- 문의 메일: funrace252@gmail.com
+- 문의 메일: [funrace252@gmail.com](mailto:funrace252@gmail.com)
 - 앱에서 보내기: **설정 → 문의하기** (앱 버전과 iOS 버전이 자동으로 적혀서 문제를 더 빨리 찾을 수 있어요)
 
 ## 자주 묻는 질문
@@ -41,4 +41,4 @@ Google로 로그인했다면 **설정 → 계정 삭제**에서 서버의 백업
 
 ## 관련 문서
 
-- [개인정보처리방침](../privacy/)
+- [개인정보처리방침](https://funrace2.github.io/spendlog-site/privacy/)

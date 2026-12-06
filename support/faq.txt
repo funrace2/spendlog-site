@@ -1,0 +1,5 @@
+---
+layout: null
+permalink: /support/faq.md.txt
+---
+{% include_relative index.md %}
