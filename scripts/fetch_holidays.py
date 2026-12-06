@@ -25,6 +25,8 @@ RENAME = {"1월1일": "신정", "기독탄신일": "성탄절"}
 def short_name(name: str) -> str:
     """달력 칸이 작아서 긴 이름은 줄인다."""
     name = RENAME.get(name, name)
+    if name.startswith("대체공휴일"):
+        return "대체공휴일"   # "대체공휴일(삼일절)" → 칸에 들어가게
     if "지방선거" in name:
         return "지방선거"
     if "국회의원" in name:
