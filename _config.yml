@@ -1,2 +1,4 @@
 title: SpendLog
 lang: ko
+exclude:
+  - scripts
